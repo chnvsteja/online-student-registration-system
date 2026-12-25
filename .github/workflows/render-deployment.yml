@@ -1,0 +1,24 @@
+name: Record Render deployment
+
+on:
+  push:
+    paths:
+      - .github/workflows/render-deployment.yml
+  workflow_dispatch:
+
+permissions:
+  deployments: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record verified Render deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --max-time 90 https://student-registration-postgres-teja.onrender.com/ > /dev/null
+          deployment_id=$(gh api "repos/$GH_REPO/deployments" --method POST -f ref=c762b2c01de29b583888e5114d91386bbc76ca4e -f environment=production -f description="Render deployment" -F auto_merge=false -F required_contexts='[]' --jq .id)
+          gh api "repos/$GH_REPO/deployments/$deployment_id/statuses" --method POST -f state=success -f environment_url=https://student-registration-postgres-teja.onrender.com/ -f description="Live on Render"
