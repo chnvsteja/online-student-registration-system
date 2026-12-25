@@ -9,6 +9,8 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -41,9 +43,13 @@ public class AppConfig {
         cfg.setJdbcUrl(env.getRequiredProperty("db.url"));
         cfg.setUsername(env.getRequiredProperty("db.username"));
         cfg.setPassword(env.getProperty("db.password", ""));
-        cfg.setDriverClassName(env.getProperty("db.driver", "com.mysql.cj.jdbc.Driver"));
+        cfg.setDriverClassName(env.getProperty("db.driver", "org.postgresql.Driver"));
         cfg.setMaximumPoolSize(Integer.parseInt(env.getProperty("db.pool.size", "10")));
-        return new HikariDataSource(cfg);
+        HikariDataSource dataSource = new HikariDataSource(cfg);
+        if (Boolean.parseBoolean(env.getProperty("db.initialize", "false"))) {
+            new ResourceDatabasePopulator(new ClassPathResource("postgresql-setup.sql")).execute(dataSource);
+        }
+        return dataSource;
     }
 
     @Bean
@@ -52,7 +58,7 @@ public class AppConfig {
         factory.setDataSource(dataSource);
         factory.setPackagesToScan("com.college.registration.entity");
         Properties props = new Properties();
-        props.setProperty("hibernate.dialect", env.getProperty("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect"));
+        props.setProperty("hibernate.dialect", env.getProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQL10Dialect"));
         props.setProperty("hibernate.show_sql", env.getProperty("hibernate.show_sql", "false"));
         props.setProperty("hibernate.format_sql", env.getProperty("hibernate.format_sql", "false"));
         // Deliberately NO hibernate.hbm2ddl.auto: the schema is created only by database/setup.sql.
