@@ -6,7 +6,6 @@
 
 This application is hosted on Render and uses PostgreSQL. The running version is built from the [PostgreSQL deployment branch](https://github.com/chnvsteja/online-student-registration-system/tree/codex/postgresql-deployment), which contains the deployment code and PostgreSQL setup instructions.
 
-The free web service may take a short time to wake up after inactivity. Its free database expires on **24 January 2027**.
 
 The instructions below describe the original MySQL version on the `main` branch.
 
