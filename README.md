@@ -1,3 +1,5 @@
+> **PostgreSQL deployment branch:** This branch uses PostgreSQL. Set environment variables `DB_URL` (JDBC URL), `DB_USERNAME`, `DB_PASSWORD`, `DB_INITIALIZE=true`, and `ADMIN_INITIAL_PASSWORD` before first launch. The initializer creates missing tables and sample rows; run it only against the intended new database. The administrator is created only if the admins table is empty. Clear the initial password after setup. Render Free PostgreSQL expires after 30 days; export data before expiry. The older MySQL instructions below apply to the original branch.
+
 # Online Student Registration System (Java 8 · Spring MVC · Hibernate · MySQL 8 · Tomcat 9)
 
 A traditional WAR application (no Spring Boot) with a **Student module** and an **Admin module**.
