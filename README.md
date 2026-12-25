@@ -1,4 +1,16 @@
-# Online Student Registration System (Java 8 · Spring MVC · Hibernate · MySQL 8 · Tomcat 9)
+# Online Student Registration System
+
+## Live application
+
+**[Open the deployed Student Registration Portal](https://student-registration-postgres-teja.onrender.com/)**
+
+This application is hosted on Render and uses PostgreSQL. The running version is built from the [PostgreSQL deployment branch](https://github.com/chnvsteja/online-student-registration-system/tree/codex/postgresql-deployment), which contains the deployment code and PostgreSQL setup instructions.
+
+The free web service may take a short time to wake up after inactivity. Its free database expires on **24 January 2027**.
+
+The instructions below describe the original MySQL version on the `main` branch.
+
+---
 
 A traditional WAR application (no Spring Boot) with a **Student module** and an **Admin module**.
 The UI follows the Abhyas "Student Registration Portal" sample (logo, light-blue inputs with icons, two-column form).
